@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warkopkeun - Katalog Menu</title>
+  <meta name="description" content="Katalog menu Warkopkeun. Pilih menu, review pesanan, lalu order via WhatsApp." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = { darkMode: 'class' };
+    if (localStorage.getItem('warkopkeun_theme_v1') === 'dark') document.documentElement.classList.add('dark');
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-orange-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
+  <div class="mx-auto flex min-h-screen max-w-6xl flex-col bg-orange-50 pb-28 dark:bg-stone-950">
+    <header class="sticky top-0 z-30 border-b border-orange-100 bg-orange-50/95 px-4 py-4 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95 md:px-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <a href="index.html" class="block">
+          <p class="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">Katalog Menu</p>
+          <h1 class="text-2xl font-black text-amber-950 dark:text-amber-100">Warkopkeun</h1>
+          <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">Pilih menu, checkout via WhatsApp.</p>
+        </a>
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end">
+          <div class="min-w-[180px]">
+            <label for="branchSelect" class="mb-1 block text-xs font-semibold text-stone-600 dark:text-stone-400">Cabang</label>
+            <select id="branchSelect" class="w-full rounded-2xl border border-orange-200 bg-white px-3 py-2 text-sm font-semibold text-stone-800 shadow-sm outline-none focus:border-amber-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"></select>
+          </div>
+          <button id="themeToggleBtn" class="rounded-2xl border border-orange-200 bg-white px-4 py-2 text-sm font-bold text-stone-800 shadow-sm dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100" type="button">
+            🌙 Dark
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex flex-1 flex-col gap-6 px-4 py-6 md:px-6">
+      <section id="catalog" class="flex flex-col gap-4">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <a href="index.html" class="text-sm font-bold text-amber-700 dark:text-amber-400">← Home</a>
+            <p class="mt-3 text-sm font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400">Menu Warkop</p>
+            <h2 class="text-3xl font-black text-amber-950 dark:text-amber-100">Pilih pesananmu</h2>
+          </div>
+          <p class="text-sm text-stone-600 dark:text-stone-400">Loading ringan, mobile-first, checkout via WhatsApp.</p>
+        </div>
+        <nav id="categoryTabs" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Filter kategori menu"></nav>
+        <section id="menuGrid" class="flex flex-col gap-3 sm:flex-row sm:flex-wrap" aria-live="polite"></section>
+      </section>
+    </main>
+  </div>
+
+  <div id="cartBar" class="fixed inset-x-0 bottom-0 z-40 hidden border-t border-orange-100 bg-white p-4 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] safe-bottom dark:border-stone-800 dark:bg-stone-900">
+    <div class="mx-auto flex max-w-6xl items-center gap-3">
+      <div class="flex-1">
+        <p id="cartItemCount" class="text-sm font-semibold text-stone-700 dark:text-stone-300">0 item</p>
+        <p id="cartTotal" class="text-lg font-black text-amber-950 dark:text-amber-100">Rp0</p>
+      </div>
+      <button id="reviewBtn" class="rounded-2xl bg-amber-950 px-5 py-3 text-sm font-bold text-white shadow-sm active:scale-[0.98] dark:bg-amber-600">
+        Review Order
+      </button>
+    </div>
+  </div>
+
+  <div id="orderModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+    <div id="modalBackdrop" class="absolute inset-0 bg-black/55"></div>
+    <div class="absolute inset-x-0 bottom-0 mx-auto flex max-h-[88vh] max-w-2xl flex-col overflow-y-auto rounded-t-3xl bg-white p-4 shadow-2xl safe-bottom dark:bg-stone-900 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:rounded-3xl">
+      <div class="mx-auto mb-3 h-1.5 w-12 rounded-full bg-stone-200 dark:bg-stone-700"></div>
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="orderTitle" class="text-xl font-black text-amber-950 dark:text-amber-100">Review Pesanan</h2>
+          <p id="selectedBranchLabel" class="mt-1 text-sm text-stone-600 dark:text-stone-400"></p>
+        </div>
+        <button id="closeModalBtn" class="rounded-full bg-stone-100 px-3 py-2 text-sm font-bold text-stone-700 dark:bg-stone-800 dark:text-stone-200">✕</button>
+      </div>
+
+      <div id="orderItems" class="mt-4 flex flex-col gap-3"></div>
+
+      <div class="mt-5 flex flex-col gap-4 md:flex-row">
+        <div class="flex-1">
+          <label for="customerName" class="block text-sm font-bold text-stone-800 dark:text-stone-200">Nama pemesan</label>
+          <input id="customerName" type="text" class="mt-2 w-full rounded-2xl border border-stone-200 bg-white p-3 text-sm outline-none focus:border-amber-700 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100" placeholder="Contoh: Budi" autocomplete="name" />
+          <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">MVP pakai input nama. Tidak perlu login.</p>
+        </div>
+        <div class="flex-1">
+          <label for="orderNote" class="block text-sm font-bold text-stone-800 dark:text-stone-200">Catatan khusus</label>
+          <textarea id="orderNote" rows="3" class="mt-2 w-full rounded-2xl border border-stone-200 bg-white p-3 text-sm outline-none focus:border-amber-700 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100" placeholder="Contoh: gula setengah, es sedikit, ambil jam 7 malam."></textarea>
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-2xl bg-orange-50 p-4 dark:bg-stone-800">
+        <div class="flex items-center justify-between text-sm text-stone-600 dark:text-stone-300">
+          <span>Total</span>
+          <strong id="modalTotal" class="text-xl text-amber-950 dark:text-amber-100">Rp0</strong>
+        </div>
+        <p class="mt-2 text-xs text-stone-500 dark:text-stone-400">Pesanan akan dikirim ke WhatsApp untuk dikonfirmasi admin.</p>
+      </div>
+
+      <p id="checkoutStatus" class="mt-3 hidden rounded-2xl bg-amber-50 p-3 text-sm font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200"></p>
+      <div class="mt-4 flex flex-col gap-3 sm:flex-row">
+        <a id="waCheckoutBtn" href="#" target="_blank" rel="noopener" class="block flex-1 rounded-2xl bg-green-600 px-5 py-4 text-center text-base font-black text-white shadow-sm active:scale-[0.98]">Order via WA</a>
+        <button id="cancelOrderBtn" class="flex-1 rounded-2xl bg-red-50 px-5 py-3 text-sm font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">Cancel Pesanan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

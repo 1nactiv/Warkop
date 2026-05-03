@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warkopkeun - Home</title>
+  <meta name="description" content="Warkopkeun, web katalog warkop modern untuk pesan menu via WhatsApp." />
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = { darkMode: 'class' };
+    if (localStorage.getItem('warkopkeun_theme_v1') === 'dark') document.documentElement.classList.add('dark');
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-orange-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
+  <div class="mx-auto flex min-h-screen max-w-6xl flex-col bg-orange-50 dark:bg-stone-950">
+    <header class="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between md:px-6">
+      <a href="index.html" class="block">
+        <p class="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">Web Katalog Warkop</p>
+        <h1 class="text-2xl font-black text-amber-950 dark:text-amber-100">Warkopkeun</h1>
+      </a>
+      <nav class="flex flex-wrap items-center gap-2">
+        <a href="cara-order.html" class="rounded-2xl border border-orange-200 bg-white px-4 py-2 text-sm font-bold text-stone-800 shadow-sm dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100">Cara Order</a>
+        <a href="catalog.html" class="rounded-2xl bg-amber-950 px-4 py-2 text-sm font-bold text-white shadow-sm dark:bg-amber-600">Buka Katalog</a>
+        <button id="themeToggleBtn" class="rounded-2xl border border-orange-200 bg-white px-4 py-2 text-sm font-bold text-stone-800 shadow-sm dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100" type="button">🌙 Dark</button>
+      </nav>
+    </header>
+
+    <main class="flex flex-1 flex-col gap-8 px-4 pb-10 md:px-6">
+      <section class="flex flex-1 flex-col justify-center gap-8 rounded-[2rem] bg-gradient-to-br from-amber-950 to-amber-700 p-6 text-white shadow-sm md:flex-row md:items-center md:justify-between md:p-10">
+        <div class="flex max-w-2xl flex-col gap-5">
+          <p class="text-sm font-bold uppercase tracking-wide text-orange-100">Order warkop lebih cepat</p>
+          <h2 class="text-4xl font-black leading-tight md:text-6xl">Ngopi hemat, pesan tanpa chat panjang.</h2>
+          <p class="text-base text-orange-100 md:text-lg">Lihat menu, pilih item, tulis catatan, lalu kirim pesanan rapi ke WhatsApp cabang pilihan.</p>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <a href="catalog.html" class="rounded-2xl bg-white px-6 py-4 text-center font-black text-amber-950 shadow-sm active:scale-[0.98]">Lihat Katalog Menu</a>
+            <a href="cara-order.html" class="rounded-2xl border border-white/30 px-6 py-4 text-center font-black text-white active:scale-[0.98]">Cara Order</a>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3 rounded-3xl bg-white/10 p-4 backdrop-blur md:min-w-80">
+          <div class="flex items-center gap-3 rounded-2xl bg-white/10 p-3"><span class="text-3xl">☕</span><span class="font-bold">Menu kopi, makanan, snack</span></div>
+          <div class="flex items-center gap-3 rounded-2xl bg-white/10 p-3"><span class="text-3xl">🛒</span><span class="font-bold">Keranjang tersimpan saat refresh</span></div>
+          <div class="flex items-center gap-3 rounded-2xl bg-white/10 p-3"><span class="text-3xl">💬</span><span class="font-bold">Checkout langsung ke WhatsApp</span></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="theme.js" defer></script>
+</body>
+</html>
