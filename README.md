@@ -1,17 +1,22 @@
 # Warkopkeun — Buyer Catalog MVP
 
-Web katalog warkop modern, mobile-first, tanpa admin side, memakai HTML + Tailwind CDN + Vanilla JS.
+Web katalog warkop modern, mobile-first, 100% client-side, memakai HTML + Tailwind CDN + Vanilla JS. Fokus utama: web hanya bantu order lalu handoff ke WhatsApp admin.
 
 ## Struktur File
 
 ```text
 .
-├── index.html       # homepage / landing page
-├── cara-order.html  # halaman cara order
-├── catalog.html     # katalog + cart + checkout WhatsApp
+├── index.html                # homepage / landing page
+├── cara-order.html           # halaman cara order
+├── catalog.html              # katalog + cart + review + checkout WhatsApp
+├── riwayat-pemesanan.html    # halaman Pesanan Saya / pengingat lokal
+├── riwayat.js                # render invoice lokal dari localStorage
+├── public/
+│   ├── qris-warkopkeun.jpg   # QRIS statis, ganti manual bila berubah
+│   └── README.md
 ├── styles.css
-├── theme.js         # switch light/dark untuk halaman statis
-├── app.js           # logic katalog, cart, WA checkout
+├── theme.js                  # switch light/dark untuk halaman statis
+├── app.js                    # logic katalog, cart, WA checkout
 └── README.md
 ```
 
@@ -25,7 +30,8 @@ Tidak perlu install dependency, build step, framework, atau backend.
 
 - `index.html`: homepage sebelum masuk katalog.
 - `cara-order.html`: panduan order simple dan elegan.
-- `catalog.html`: daftar menu, filter kategori, cart, review order, dan checkout WA.
+- `catalog.html`: daftar menu, filter kategori, cart, review order, pilihan dine-in/takeaway/delivery, pilihan bayar QRIS/transfer/tunai, dan checkout WA.
+- `riwayat-pemesanan.html`: invoice lokal sebagai pengingat pesanan user di device yang sama.
 
 ## Dark Theme
 
@@ -72,6 +78,23 @@ Catatan:
 - Nomor WA wajib format internasional tanpa `+`.
 - Contoh benar: `6281234567890`.
 - Contoh salah: `081234567890` atau `+6281234567890`.
+
+## Alur MVP
+
+1. User pilih menu dan kustomisasi per item.
+2. User review cart lalu pilih:
+   - pengambilan: `Dine-in` / `Takeaway` / `Diantar`
+   - pembayaran: `QRIS` / `Transfer Bank` / `Tunai`
+3. Web generate pesan WhatsApp yang rapi.
+4. Invoice disimpan ke `localStorage` sebagai pengingat lokal.
+5. Konfirmasi final tetap lewat admin WhatsApp.
+
+Catatan:
+
+- Tidak ada backend.
+- Tidak ada verifikasi pembayaran otomatis.
+- Tidak ada webhook, polling, atau database cloud.
+- QRIS hanya gambar statis.
 
 ## Nama Pemesan
 
@@ -130,21 +153,47 @@ vercel --prod
 
 Saat ditanya output directory, gunakan root/current directory.
 
-## Format Pesan WhatsApp
+## QRIS Statis
 
-Checkout akan generate pesan seperti:
+File QRIS dibaca dari:
 
 ```text
-Halo Warkopkeun Pusat, saya mau pesan:
-
-1. Kopi Susu Gula Aren x2 - Rp24.000
-2. Indomie Goreng Spesial x1 - Rp14.000
-
-Catatan:
-Es sedikit, ambil jam 7 malam.
-
-Total: Rp38.000
-
-Nama: Budi
-Metode ambil: Dine-in / Takeaway
+public/qris-warkopkeun.jpg
 ```
+
+Kalau QRIS berubah:
+
+1. replace file `public/qris-warkopkeun.jpg`
+2. refresh browser
+3. selesai, tidak perlu ubah backend/API
+
+## Format Pesan WhatsApp
+
+Checkout akan generate pesan plain-text seperti:
+
+```text
+*ORDER BARU - WARKOPKEUN*
+--------------------
+Order ID: *#WKP-xxxx*
+Waktu: 04/05/26, 19.30
+Cabang: *Warkopkeun Pusat*
+--------------------
+*DAFTAR PESANAN*
+1. *Kopi Susu Gula Aren* x2 (Gula: Normal) - *Rp 24.000*
+2. *Indomie Goreng Spesial* x1 (Pedas: Sedang) - *Rp 14.000*
+*CATATAN GLOBAL*
+Ambil jam 7 malam
+*PENGAMBILAN*
+- Metode: *Takeaway*
+*PEMBAYARAN*
+- Metode: *QRIS*
+- Konfirmasi: via WhatsApp admin
+*RINGKASAN*
+- Total: *Rp 38.000*
+- Nama: *Budi*
+--------------------
+Invoice web hanya pengingat lokal.
+Konfirmasi final via balasan admin WhatsApp.
+```
+
+Format ini sengaja dibuat plain-text supaya emoji/simbol tidak rusak di sebagian device/browser/WhatsApp.

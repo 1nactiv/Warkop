@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Warkopkeun - Riwayat Pemesanan</title>
-  <meta name="description" content="Riwayat invoice pemesanan Warkopkeun dari checkout WhatsApp." />
+  <title>Warkopkeun - Pesanan Saya</title>
+  <meta name="description" content="Pengingat pesanan lokal Warkopkeun setelah checkout WhatsApp." />
   <script>
     window.tailwind = window.tailwind || {};
     window.tailwind.config = { darkMode: 'class' };
@@ -17,8 +17,8 @@
   <div class="mx-auto flex min-h-screen max-w-5xl flex-col bg-orange-50 dark:bg-stone-950">
     <header class="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between md:px-6">
       <a href="index.html" class="block">
-        <p class="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">Invoice Order</p>
-        <h1 class="text-2xl font-black text-amber-950 dark:text-amber-100">Riwayat Pemesanan</h1>
+        <p class="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">Pesanan Saya</p>
+        <h1 class="text-2xl font-black text-amber-950 dark:text-amber-100">Pengingat Pesanan</h1>
       </a>
       <nav class="flex flex-wrap items-center gap-2">
         <a href="index.html" class="rounded-2xl border border-orange-200 bg-white px-4 py-2 text-sm font-bold text-stone-800 shadow-sm dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100">Home</a>
@@ -29,13 +29,13 @@
 
     <main class="flex flex-1 flex-col gap-5 px-4 pb-10 md:px-6">
       <section class="rounded-[2rem] bg-gradient-to-br from-amber-950 to-amber-700 p-6 text-white shadow-sm md:p-8">
-        <p class="text-sm font-bold uppercase tracking-wide text-orange-100">MVP Invoice</p>
-        <h2 class="mt-2 text-3xl font-black md:text-5xl">Invoice pesanan tersimpan otomatis.</h2>
-        <p class="mt-3 max-w-2xl text-sm leading-6 text-orange-100 md:text-base">Setelah klik Order via WA, invoice akan masuk ke halaman ini sebagai bukti ringkasan pesanan. Status tetap menunggu balasan admin.</p>
+        <p class="text-sm font-bold uppercase tracking-wide text-orange-100">MVP Reminder</p>
+        <h2 class="mt-2 text-3xl font-black md:text-5xl">Pesanan tersimpan lokal di device ini.</h2>
+        <p class="mt-3 max-w-2xl text-sm leading-6 text-orange-100 md:text-base">Setelah klik checkout WhatsApp, ringkasan pesanan masuk ke halaman ini sebagai pengingat. Konfirmasi final tetap lewat admin WhatsApp.</p>
       </section>
 
       <div class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
-        ⚠️ Riwayat hanya tersimpan di device ini. Backup screenshot atau export JSON untuk arsip.
+        💡 Invoice ini hanya tersimpan di device Anda. Konfirmasi final via WhatsApp dengan admin.
       </div>
 
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
